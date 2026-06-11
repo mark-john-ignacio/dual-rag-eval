@@ -1,0 +1,44 @@
+{"question": "When does Northwind's fiscal year start?", "reference_answer": "April 1.", "gold_doc_ids": ["northwind-finance-handbook"], "adversarial": false}
+{"question": "What is the billing contact email address at Northwind?", "reference_answer": "billing@northwind.example", "gold_doc_ids": ["northwind-finance-handbook", "billing-faq"], "adversarial": false}
+{"question": "On what day of the month are invoices issued?", "reference_answer": "The 1st of the month.", "gold_doc_ids": ["invoicing-policy"], "adversarial": false}
+{"question": "What are the payment terms on Northwind invoices?", "reference_answer": "Net-30.", "gold_doc_ids": ["invoicing-policy"], "adversarial": false}
+{"question": "What is the invoice number format?", "reference_answer": "INV-YYYY-NNNN", "gold_doc_ids": ["invoicing-policy"], "adversarial": false}
+{"question": "Within how many days of a charge can a customer request a refund?", "reference_answer": "Within 30 days of the charge.", "gold_doc_ids": ["refund-policy"], "adversarial": false}
+{"question": "How many business days do refunds take to settle?", "reference_answer": "5 to 7 business days, to the original payment method.", "gold_doc_ids": ["refund-policy"], "adversarial": false}
+{"question": "How much is the chargeback fee and when is an account suspended for chargebacks?", "reference_answer": "$15 per chargeback; the account is suspended after 2 chargebacks.", "gold_doc_ids": ["chargeback-policy"], "adversarial": false}
+{"question": "What is the monthly late fee after net-30 terms lapse?", "reference_answer": "1.5% per month.", "gold_doc_ids": ["late-fee-dunning"], "adversarial": false}
+{"question": "On which day is an account suspended in the dunning sequence?", "reference_answer": "Day 75.", "gold_doc_ids": ["late-fee-dunning"], "adversarial": false}
+{"question": "How are mid-cycle upgrades handled for proration?", "reference_answer": "Mid-cycle upgrades are prorated daily for the remainder of the billing cycle.", "gold_doc_ids": ["proration-policy"], "adversarial": false}
+{"question": "When do plan downgrades take effect?", "reference_answer": "At the start of the next billing cycle.", "gold_doc_ids": ["proration-policy"], "adversarial": false}
+{"question": "How is EU VAT handled for customers with a valid VAT ID?", "reference_answer": "EU VAT is handled via reverse-charge for customers with a valid VAT ID.", "gold_doc_ids": ["tax-vat-policy"], "adversarial": false}
+{"question": "How is US sales tax determined?", "reference_answer": "By the ship-to state.", "gold_doc_ids": ["tax-vat-policy"], "adversarial": false}
+{"question": "Does Northwind accept cryptocurrency payments?", "reference_answer": "No, Northwind does not accept cryptocurrency.", "gold_doc_ids": ["payment-methods"], "adversarial": false}
+{"question": "How many times is a failed card retried and over how many days?", "reference_answer": "3 times over 5 days.", "gold_doc_ids": ["payment-methods"], "adversarial": false}
+{"question": "What are the monthly prices of the Starter, Growth, and Scale subscription tiers?", "reference_answer": "$29, $99, and $299 per month.", "gold_doc_ids": ["subscription-tiers"], "adversarial": false}
+{"question": "How many seats are included in the Growth plan?", "reference_answer": "10 seats.", "gold_doc_ids": ["subscription-tiers"], "adversarial": false}
+{"question": "How long do credit notes remain valid before they expire?", "reference_answer": "12 months from the date of issue.", "gold_doc_ids": ["credit-note-policy"], "adversarial": false}
+{"question": "What are credit notes issued for?", "reference_answer": "Billing errors.", "gold_doc_ids": ["credit-note-policy"], "adversarial": false}
+{"question": "Within how many days must a billing dispute be filed?", "reference_answer": "Within 60 days.", "gold_doc_ids": ["dispute-resolution"], "adversarial": false}
+{"question": "What is the target resolution time for disputes?", "reference_answer": "10 business days.", "gold_doc_ids": ["dispute-resolution"], "adversarial": false}
+{"question": "How much discount does annual prepayment provide?", "reference_answer": "2 months free (equivalent to roughly a 16.7% discount).", "gold_doc_ids": ["discounts-coupons"], "adversarial": false}
+{"question": "What is the maximum total discount when coupons are stacked?", "reference_answer": "30%.", "gold_doc_ids": ["discounts-coupons"], "adversarial": false}
+{"question": "What is the default billing currency, and what other currencies are supported?", "reference_answer": "Default is USD; EUR and GBP are also available.", "gold_doc_ids": ["currency-policy"], "adversarial": false}
+{"question": "How long are invoices retained under Northwind's data-retention policy?", "reference_answer": "Seven years.", "gold_doc_ids": ["data-retention-billing"], "adversarial": false}
+{"question": "What happens to payment data under PCI-DSS compliance?", "reference_answer": "Payment data is tokenized.", "gold_doc_ids": ["data-retention-billing"], "adversarial": false}
+{"question": "When does service access end after a subscription is cancelled?", "reference_answer": "At the end of the current billing cycle.", "gold_doc_ids": ["cancellation-policy"], "adversarial": false}
+{"question": "Are partial-month refunds available upon cancellation?", "reference_answer": "No, partial-month refunds are not provided.", "gold_doc_ids": ["cancellation-policy"], "adversarial": false}
+{"question": "What happens to an account after the failed-payment grace period expires?", "reference_answer": "The account is downgraded to read-only.", "gold_doc_ids": ["failed-payment-policy"], "adversarial": false}
+{"question": "How long is the grace period for a failed payment before account downgrade?", "reference_answer": "14 days.", "gold_doc_ids": ["failed-payment-policy"], "adversarial": false}
+{"question": "What purchase order payment terms apply to enterprise billing?", "reference_answer": "Net-45 terms on purchase orders.", "gold_doc_ids": ["enterprise-billing"], "adversarial": false}
+{"question": "When are additional seats billed after being added mid-cycle?", "reference_answer": "They are added on a prorated basis for the remainder of the current cycle.", "gold_doc_ids": ["seat-management"], "adversarial": false}
+{"question": "Who is permitted to add or remove seats on an account?", "reference_answer": "Admins only.", "gold_doc_ids": ["seat-management"], "adversarial": false}
+{"question": "What uptime does Northwind's SLA guarantee?", "reference_answer": "99.9% uptime.", "gold_doc_ids": ["service-credits-sla"], "adversarial": false}
+{"question": "What credit is issued per 0.1% of uptime below the SLA, and what is the cap?", "reference_answer": "10% service credit per 0.1% below the SLA, capped at 30%.", "gold_doc_ids": ["service-credits-sla"], "adversarial": false}
+{"question": "What is Northwind's cryptocurrency refund policy?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "How many loyalty points do I earn per dollar spent?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "What are the phone support hours for the billing department?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "Does Northwind have a mobile app for managing billing?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "Is there a referral bonus program for existing customers?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "What is the VAT rate applied to customers in Germany?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "Can I receive billing notifications via SMS?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "Does Northwind offer a free trial period before billing starts?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
