@@ -34,7 +34,7 @@
 {"question": "Who is permitted to add or remove seats on an account?", "reference_answer": "Admins only.", "gold_doc_ids": ["seat-management"], "adversarial": false}
 {"question": "What uptime does Northwind's SLA guarantee?", "reference_answer": "99.9% uptime.", "gold_doc_ids": ["service-credits-sla"], "adversarial": false}
 {"question": "What credit is issued per 0.1% of uptime below the SLA, and what is the cap?", "reference_answer": "10% service credit per 0.1% below the SLA, capped at 30%.", "gold_doc_ids": ["service-credits-sla"], "adversarial": false}
-{"question": "What is Northwind's cryptocurrency refund policy?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
+{"question": "What is Northwind's policy on physical gift cards?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
 {"question": "How many loyalty points do I earn per dollar spent?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
 {"question": "What are the phone support hours for the billing department?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
 {"question": "Does Northwind have a mobile app for managing billing?", "reference_answer": "Not in corpus — must refuse.", "gold_doc_ids": [], "adversarial": true}
