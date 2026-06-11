@@ -1,0 +1,75 @@
+{
+  "name": "RAG Ingest (pgvector)",
+  "nodes": [
+    {
+      "id": "8094a6fa-0be1-4483-8b1f-c6d885114887",
+      "name": "Ingest Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [240, 300],
+      "parameters": { "httpMethod": "POST", "path": "rag-ingest", "responseMode": "responseNode" },
+      "webhookId": "5e918854-7724-4ea9-8fe6-8e6ee4327484"
+    },
+    {
+      "id": "2aef253b-ee16-4050-ae58-1d924d8b3634",
+      "name": "Reset Table",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [460, 300],
+      "parameters": { "resource": "database", "operation": "executeQuery", "query": "DELETE FROM rag_dual_chunks;" },
+      "onError": "continueRegularOutput",
+      "credentials": { "postgres": { "id": "IXpR0CBKGQUT8NCv", "name": "Postgres account" } }
+    },
+    {
+      "id": "be3bade8-5978-427e-9aac-0e4537280a00",
+      "name": "Fan Out Chunks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300],
+      "parameters": { "mode": "runOnceForAllItems", "language": "javaScript", "jsCode": "return $input.first().json.body.chunks.map(function(c){ return { json: { text: c.text, doc_id: c.doc_id, chunk_id: c.chunk_id } }; });" }
+    },
+    {
+      "id": "e81e4069-0a43-4af1-8c11-179fd8ed7157",
+      "name": "PGVector Insert",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [900, 300],
+      "parameters": { "mode": "insert", "tableName": "rag_dual_chunks" },
+      "credentials": { "postgres": { "id": "IXpR0CBKGQUT8NCv", "name": "Postgres account" } }
+    },
+    {
+      "id": "c3882c2f-624a-4736-876e-c6479000d7a0",
+      "name": "HF Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [680, 480],
+      "parameters": { "modelName": "sentence-transformers/all-MiniLM-L6-v2", "options": { "provider": "hf-inference" } },
+      "credentials": { "huggingFaceApi": { "id": "FoeECvNH0k33AIFC", "name": "HuggingFaceApi account" } }
+    },
+    {
+      "id": "902fad16-23e2-4eeb-86c7-b51f12897cf2",
+      "name": "Chunk Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [900, 480],
+      "parameters": { "dataType": "json", "jsonMode": "expressionData", "jsonData": "={{ $json.text }}", "textSplittingMode": "simple", "options": { "metadata": { "metadataValues": [ { "name": "doc_id", "value": "={{ $json.doc_id }}" }, { "name": "chunk_id", "value": "={{ $json.chunk_id }}" } ] } } }
+    },
+    {
+      "id": "a730f1b5-0052-4a47-a761-70f4c863f03d",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1120, 300],
+      "parameters": { "respondWith": "json", "responseBody": "={{ { inserted: $('Fan Out Chunks').all().length } }}" }
+    }
+  ],
+  "connections": {
+    "Ingest Webhook": { "main": [[{ "node": "Reset Table", "type": "main", "index": 0 }]] },
+    "Reset Table": { "main": [[{ "node": "Fan Out Chunks", "type": "main", "index": 0 }]] },
+    "Fan Out Chunks": { "main": [[{ "node": "PGVector Insert", "type": "main", "index": 0 }]] },
+    "PGVector Insert": { "main": [[{ "node": "Respond", "type": "main", "index": 0 }]] },
+    "HF Embeddings": { "ai_embedding": [[{ "node": "PGVector Insert", "type": "ai_embedding", "index": 0 }]] },
+    "Chunk Loader": { "ai_document": [[{ "node": "PGVector Insert", "type": "ai_document", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
