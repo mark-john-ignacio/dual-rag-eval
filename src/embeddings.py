@@ -29,7 +29,10 @@ class HFInferenceEmbedder:
             except HfHubHTTPError as e:     # 503 = model loading
                 last = e
                 time.sleep(2 ** attempt)
-        raise last
+        if last is not None:
+            raise last
+        raise RuntimeError(
+            f"feature_extraction made no attempt (max_retries={self.max_retries})")
 
     def embed_documents(self, texts):
         return [self._embed_one(t) for t in texts]
