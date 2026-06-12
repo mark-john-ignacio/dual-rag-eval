@@ -3,6 +3,8 @@
 The **same** retrieval-augmented-generation system, built **two ways** — once in Python (FastAPI + Chroma) and once as an **n8n** workflow (Postgres pgvector) — over one identical corpus, then scored by **one** eval harness. The RAG itself is commodity; the point of this project is the **comparison**, the **evals**, and an opinionated take on **when you'd choose each**.
 
 > Domain: a synthetic billing / financial-operations knowledge base for a fictional company, **Northwind**. Fully synthetic, fully shareable.
+>
+> **How it was built:** see [`docs/design-spec.md`](./docs/design-spec.md) and [`docs/implementation-plan.md`](./docs/implementation-plan.md) for the design and the step-by-step plan this was executed from.
 
 ## What this demonstrates
 
@@ -116,7 +118,6 @@ This is the part that matters. Both stacks produce a working, citing, refusing R
 ## Quickstart
 
 ```bash
-cd rag-dual
 python -m pip install -r requirements.txt
 cp .env.example .env        # then fill ANTHROPIC_API_KEY and HF_API_TOKEN
 ```
@@ -149,16 +150,14 @@ python -m pytest -q
 ## Repo layout
 
 ```
-rag-dual/
-  corpus/                       # 20 synthetic Northwind billing docs
-  src/
-    chunk.py  embeddings.py  store.py  ingest.py  retrieve.py  generate.py  api.py
-  n8n/
-    rag-ingest.workflow.{js,json}   rag-query.workflow.{js,json}
-  evals/
-    gold.jsonl  metrics.py  judge.py  client.py  run_evals.py  parity_check.py  results.md
-  tests/                        # 24 unit tests
-  data/                         # chunks.jsonl + chroma/ (gitignored)
+.
+  corpus/            # 20 synthetic Northwind billing docs
+  src/               # chunk, embeddings, store, ingest, retrieve, generate, api
+  n8n/               # rag-ingest + rag-query workflows (.js source + .json export)
+  evals/             # gold.jsonl, metrics, judge, client, run_evals, parity_check, results.md
+  tests/             # 24 unit tests
+  docs/              # design-spec.md + implementation-plan.md
+  data/              # chunks.jsonl + chroma/ (gitignored)
   requirements.txt  .env.example  README.md
 ```
 
