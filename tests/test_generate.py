@@ -14,6 +14,10 @@ def test_extract_citations_only_valid_doc_ids():
     answer = "Refunds take 5-7 days [refund-policy]. Also [not-a-doc] and [2]."
     assert extract_citations(answer, RETRIEVED) == ["refund-policy"]
 
+def test_extract_citations_tolerates_doc_id_prefix():
+    answer = "Refunds settle in 5-7 days [doc_id: refund-policy] and [late-fee-dunning]."
+    assert extract_citations(answer, RETRIEVED) == ["late-fee-dunning", "refund-policy"]
+
 class _Usage:
     input_tokens = 11
     output_tokens = 7

@@ -8,8 +8,9 @@ SYSTEM_PROMPT = (
     "You are Northwind's billing-operations assistant. Answer ONLY using the "
     "numbered context blocks provided.\n"
     "Rules:\n"
-    "- Every factual sentence must cite its source inline as [doc_id], using the "
-    "doc_id shown in that block's header.\n"
+    "- After each fact, cite its source by writing the document's doc_id in square "
+    "brackets, for example [refund-policy]. Use the exact value shown after 'doc_id:' "
+    "in the block header, not the literal word 'doc_id'.\n"
     '- If the context does not contain the answer, reply EXACTLY: "I don\'t have '
     'information about that in the provided documents." and nothing else.\n'
     "- Never use outside knowledge. Never guess."
@@ -24,9 +25,15 @@ def build_context_block(retrieved: list[dict]) -> str:
 
 
 def extract_citations(answer: str, retrieved: list[dict]) -> list[str]:
-    cited = set(re.findall(r"\[([a-z0-9\-]+)\]", answer))
     valid = {r["doc_id"] for r in retrieved}
-    return sorted(cited & valid)
+    cited = set()
+    for raw in re.findall(r"\[([^\]]+)\]", answer):
+        token = raw.strip()
+        if token.lower().startswith("doc_id:"):     # tolerate "[doc_id: x]" form
+            token = token.split(":", 1)[1].strip()
+        if token in valid:
+            cited.add(token)
+    return sorted(cited)
 
 
 def generate(question: str, retrieved: list[dict], client=None) -> dict:

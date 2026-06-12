@@ -56,7 +56,7 @@ var retrieved = items.map(function(it){
 var NL = String.fromCharCode(10);
 var ctx = retrieved.map(function(r,i){ return "[" + (i+1) + "] (doc_id: " + r.doc_id + ")" + NL + r.text; }).join(NL + NL);
 var question = $('Query Webhook').first().json.body.question;
-var SYSTEM = "You are Northwind's billing-operations assistant. Answer ONLY using the numbered context blocks provided." + NL + "Rules:" + NL + "- Every factual sentence must cite its source inline as [doc_id], using the doc_id shown in that block's header." + NL + "- If the context does not contain the answer, reply EXACTLY with this sentence and nothing else: I don't have information about that in the provided documents." + NL + "- Never use outside knowledge. Never guess.";
+var SYSTEM = "You are Northwind's billing-operations assistant. Answer ONLY using the numbered context blocks provided." + NL + "Rules:" + NL + "- After each fact, cite its source by writing the document's doc_id in square brackets, for example [refund-policy]. Use the exact value shown after 'doc_id:' in the block header, not the literal word 'doc_id'." + NL + "- If the context does not contain the answer, reply EXACTLY with this sentence and nothing else: I don't have information about that in the provided documents." + NL + "- Never use outside knowledge. Never guess.";
 var content = "Context:" + NL + ctx + NL + NL + "Question: " + question;
 return [{ json: { retrieved: retrieved, anthropic: { model: "claude-sonnet-4-6", max_tokens: 512, system: SYSTEM, messages: [{ role: "user", content: content }] } } }];` }, position: [680, 300] }
 });
@@ -106,7 +106,8 @@ var parts = answer.split("[");
 for (var k = 1; k < parts.length; k++){
   var end = parts[k].indexOf("]");
   if (end > -1){
-    var token = parts[k].slice(0, end);
+    var token = parts[k].slice(0, end).trim();
+    if (token.toLowerCase().indexOf("doc_id:") === 0){ token = token.slice(token.indexOf(":")+1).trim(); }
     if (/^[a-z0-9-]+$/.test(token) && valid[token] && !seen[token]){ seen[token] = true; citations.push(token); }
   }
 }
