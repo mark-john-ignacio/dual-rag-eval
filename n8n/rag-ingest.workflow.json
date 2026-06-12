@@ -26,7 +26,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [680, 300],
-      "parameters": { "mode": "runOnceForAllItems", "language": "javaScript", "jsCode": "return $input.first().json.body.chunks.map(function(c){ return { json: { text: c.text, doc_id: c.doc_id, chunk_id: c.chunk_id } }; });" }
+      "parameters": { "mode": "runOnceForAllItems", "language": "javaScript", "jsCode": "return $('Ingest Webhook').first().json.body.chunks.map(function(c){ return { json: { text: c.text, doc_id: c.doc_id, chunk_id: c.chunk_id } }; });" }
     },
     {
       "id": "e81e4069-0a43-4af1-8c11-179fd8ed7157",

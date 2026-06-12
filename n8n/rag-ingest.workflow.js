@@ -30,7 +30,7 @@ const resetTable = node({
 const fanOut = node({
   type: 'n8n-nodes-base.code',
   version: 2,
-  config: { name: 'Fan Out Chunks', parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: `return $input.first().json.body.chunks.map(function(c){ return { json: { text: c.text, doc_id: c.doc_id, chunk_id: c.chunk_id } }; });` }, position: [680, 300] }
+  config: { name: 'Fan Out Chunks', parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: `return $('Ingest Webhook').first().json.body.chunks.map(function(c){ return { json: { text: c.text, doc_id: c.doc_id, chunk_id: c.chunk_id } }; });` }, position: [680, 300] }
 });
 
 const hfEmbeddings = embeddings({
